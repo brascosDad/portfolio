@@ -274,8 +274,12 @@ test("with the hood open, the navigation works and the keyboard finds its way ba
   await expect(open).toBeAttached({ timeout: 40_000 });
   await expect(page.locator(".hood-shut")).toHaveCSS("opacity", "1");
   const about = (await page.locator('nav a[href="/about"]').boundingBox())!;
-  await page.mouse.click(about.x + about.width / 2, about.y + about.height / 2);
-  await expect(page).toHaveURL(/about$/);
+  // The lid is still settling when the button appears, and until it's clear of the menu it
+  // takes the click, as it should. So click the way a person would: again, if nothing happened.
+  await expect(async () => {
+    await page.mouse.click(about.x + about.width / 2, about.y + about.height / 2);
+    await expect(page).toHaveURL(/about$/, { timeout: 3_000 });
+  }).toPass();
 });
 
 test("a picture opened full size keeps the keyboard inside and gives it back", async ({ page }) => {
