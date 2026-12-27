@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { WaveField } from "@/components/wave-field";
 import { Window } from "@/components/window";
 import { Parts } from "@/components/system/parts";
 import { CutoutPlayground } from "@/components/system/cutout-playground";
@@ -31,18 +30,15 @@ export default function SystemPage() {
 
   return (
     <div className="page pt-60 pb-80 md:pt-80">
-      <WaveField reach={1}>
-        <Window waves className="min-h-[300px] p-20 md:min-h-[380px] md:p-30 lg:p-40">
-          <span data-wave-origin="0.5,0.5" aria-hidden="true" className="absolute right-[6%] bottom-[10%] size-120" />
-          <div className="relative max-w-[38em]">
-            <p className="text-eyebrow uppercase text-text-muted">How this site is built</p>
-            <h1 className="mt-10 text-h1 text-text-primary">This portfolio is a case study, too.</h1>
-            <p className="mt-20 text-body text-text-primary">
-              I set the rules. An AI agent builds inside them. Tests stop anything that breaks them from going live.
-            </p>
-          </div>
-        </Window>
-      </WaveField>
+      <Window className="px-20 py-40 md:px-30 md:py-60 lg:px-40">
+        <div className="max-w-[38em]">
+          <p className="text-eyebrow uppercase text-text-muted">How this site is built</p>
+          <h1 className="mt-10 text-h1 text-text-primary">This portfolio is a case study, too.</h1>
+          <p className="mt-20 text-body text-text-primary">
+            I set the rules. An AI agent builds inside them. Tests stop anything that breaks them from going live.
+          </p>
+        </div>
+      </Window>
 
       <Section
         heading="My own site was breaking my own rules"

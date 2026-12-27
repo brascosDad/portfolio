@@ -32,8 +32,8 @@ export const decisions = [
     why: "The old rules lived in a document, and the site drifted anyway. A rule that can fail a build doesn’t drift.",
   },
   {
-    title: "The prototypes don’t follow the rules",
-    why: "The Home Depot and Yonas Media prototypes recreate other products. Forcing my fonts and colors on them would make them wrong.",
+    title: "Recreated products don’t follow the rules",
+    why: "The product screens in the case studies recreate other companies’ software. Forcing my fonts and colors on them would make them wrong.",
   },
   {
     title: "No MCP server",

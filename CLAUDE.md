@@ -68,7 +68,6 @@ src/
 │   ├── nav.tsx                      # Sticky navigation
 │   ├── hero.tsx                     # Bento hero (words in data/hero.ts)
 │   ├── window.tsx                   # Paper cutout
-│   ├── waves.tsx, wave-field.tsx    # Orange rings under the paper
 │   ├── system/                      # Tweak panel and /system page pieces
 │   ├── work-section.tsx             # Case study grid
 │   ├── work-card.tsx                # Individual case study card

@@ -36,15 +36,27 @@ function HandlePart() {
   return <HoodHandle open={open} onClick={() => setOpen(!open)} />;
 }
 
+// The espresso is part of the photo, so it's the photo's own cup and saucer, full (see desk.tsx)
+function EspressoPart() {
+  return (
+    <svg viewBox="850 830 173 170" width="97" className="translate-y-20" aria-hidden="true">
+      <image href="/hero/desk/saucer.webp" x="850" y="830" width="173" height="170" />
+      <image href="/hero/desk/cup.webp" x="899" y="853" width="111" height="94" />
+      <clipPath id="part-cup-inside"><ellipse cx="943.5" cy="888" rx="37.5" ry="27" /></clipPath>
+      <ellipse cx="944.5" cy="890.5" rx="36" ry="25.9" clipPath="url(#part-cup-inside)" className="desk-coffee" />
+    </svg>
+  );
+}
+
 const PARTS: { name: string; does: string; used: string; part: React.ReactNode }[] = [
-  { name: "Handle", does: "A flap left ajar, so you’ll lift it.", used: "Hero, Home Depot", part: <HandlePart /> },
+  { name: "Handle", does: "A flap left ajar, so you’ll lift it.", used: "Hero", part: <HandlePart /> },
   { name: "Arm", does: "My photo, jointed like a paper puppet. Click it.", used: "Hero", part: <ArmPart /> },
   { name: "Screw", does: "Holds each joint together. Give it a turn.", used: "Hero", part: <ScrewPart /> },
   {
     name: "Paper", does: "Real sketches. I draw one, then shove it aside.", used: "Hero",
     part: (
       // eslint-disable-next-line @next/next/no-img-element
-      <span className="raised block rotate-[-4deg] p-10"><img src="/hero/desk/strap.webp" alt="" width={120} /></span>
+      <span className="part-paper"><img src="/hero/desk/strap.webp" alt="" width={120} /></span>
     ),
   },
   {
@@ -56,9 +68,10 @@ const PARTS: { name: string; does: string; used: string; part: React.ReactNode }
     ),
   },
   {
-    name: "Cups", does: "3D models, set to the photo’s camera angle.", used: "Hero",
+    name: "Cups", does: "The espresso is from the photo. The mug and the glass are 3D models, set to its camera angle.", used: "Hero",
     part: (
       <span className="flex items-end">
+        <EspressoPart />
         {DRINKS.filter((d) => d.id !== "espresso").map(({ id }) => <span key={id} data-drink={id} className="part-cup"><span className="desk-vessel" /></span>)}
       </span>
     ),

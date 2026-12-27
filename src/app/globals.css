@@ -126,13 +126,6 @@
   --pattern-size: 600px;
   --pattern-strength: 0.015;
 
-  /* Waves: the orange sound rings under the paper */
-  --wave-count: 5; /* how many rings */
-  --wave-weight: 1.4px;
-  --wave-strength: 0.9;
-  --wave-fade: 2; /* higher = disappears sooner as it travels */
-  --wave-speed: 1.68;
-
   /* Hero */
   --hero-height: 1020px; /* tallest it gets, header included */
   --hero-top: 120px; /* most space under the header; shrinks to 32px on short windows */
@@ -312,21 +305,6 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-.waves {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.waves path {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: var(--wave-weight);
-  vector-effect: non-scaling-stroke;
-  opacity: 0;
 }
 
 /* Case study results. Grouped on the left, off the two-column line above, so they
@@ -546,7 +524,8 @@ body:has(.case-title) nav.fixed { background: color-mix(in srgb, var(--color-bg-
 .part-arm[aria-pressed="true"] .part-forearm { transform: rotate(-40deg); }
 .part-screw { cursor: pointer; transition: transform 0.6s cubic-bezier(0.45, 0, 0.15, 1); }
 @media (prefers-reduced-motion: reduce) { .part-forearm, .part-screw { transition: none; } }
-.part-cup { position: relative; display: block; width: 62px; height: 52px; margin: 70px 30px 0; }
+.part-cup { position: relative; display: block; width: 62px; height: 52px; margin: 70px 16px 0 26px; }
+.part-paper { display: block; padding: 10px 40px; border-radius: 2px; background: var(--color-bg-primary); box-shadow: var(--shadow-raised); rotate: -2deg; } /* a notebook page, like .desk-sheet */
 
 /* The hood, for case studies. Lid and bay share one grid cell, so they're always the
    same size. Works on phones. */

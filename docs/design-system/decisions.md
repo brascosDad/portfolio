@@ -2,6 +2,9 @@
 
 Newest first. Each entry: what we chose, why, and what would change our mind.
 
+## 2026-12-27: Rings removed
+The orange rings left the hero, and `/system` was the last page showing them. The component, tokens and styles are gone. Replaces both entries about waves and rings below.
+
 ## 2026-12-07: Rules are tests
 The old DESIGN_SYSTEM.md said never to hardcode colors or sizes. The site did it anyway: 339 times (see `baseline.json`). Now `npm run check:design` blocks the build. Same lesson as the Fall Fest map.
 
