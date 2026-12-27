@@ -409,3 +409,23 @@ test("the menu still fits when a visitor enlarges their text", async ({ page }) 
     expect(box.x + box.width).toBeLessThanOrEqual(width);
   }
 });
+
+test("without 3D, the handle shows a picture of the machinery and says why", async ({ page }) => {
+  await page.addInitScript(() => {
+    const real = HTMLCanvasElement.prototype.getContext as (...a: unknown[]) => unknown;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
+      return kind.startsWith("webgl") ? null : real.call(this, kind, ...rest);
+    } as typeof HTMLCanvasElement.prototype.getContext;
+  });
+  await page.goto("/?intro=off", { waitUntil: "networkidle" });
+  const handle = page.getByRole("button", { name: "Open the hood", exact: true });
+  await handle.focus();
+  await page.keyboard.press("Enter");
+  const viewer = page.getByRole("dialog");
+  await expect(viewer.getByText("3D turned off")).toBeInViewport({ ratio: 1 });
+  await expect.poll(() => viewer.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(viewer.locator("img")).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  await expect(handle).toBeFocused();
+});

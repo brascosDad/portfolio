@@ -1,31 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { DRINKS, PENS } from "@/lib/engine";
 import { HoodHandle } from "../hood-handle";
-import { Iris } from "../iris";
 import { Window } from "../window";
-import { Blocks, Typefaces } from "../word-toys";
 
-function IrisPart() {
-  const [open, setOpen] = useState(false);
-  const [at, setAt] = useState(0);
-  const now = useRef(0);
-
-  useEffect(() => {
-    let frame = 0;
-    const step = () => {
-      now.current += ((open ? 1 : 0) - now.current) * 0.16;
-      setAt(now.current);
-      if (Math.abs((open ? 1 : 0) - now.current) > 0.004) frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [open]);
-
+// The same pieces, in the same places, as the hero's right arm (see PIECES in desk.tsx)
+function ArmPart() {
+  const [up, setUp] = useState(false);
+  const pin = (x: number, y: number) => <image href="/hero/desk/pin.webp" x={x - 21} y={y - 21} width="42" height="42" />;
   return (
-    <button type="button" aria-label={open ? "Close the iris" : "Open the iris"} className="cursor-pointer" onClick={() => setOpen(!open)}>
-      <svg viewBox="-70 -70 140 140" width="130" aria-hidden="true"><Iris open={at} /></svg>
+    <button type="button" aria-pressed={up} aria-label="Lift my forearm" className="part-arm" onClick={() => setUp(!up)}>
+      <svg viewBox="20 440 810 490" aria-hidden="true">
+        <image href="/hero/desk/r-upper.webp" x="29" y="476" width="239" height="407" />
+        <g className="part-forearm"><image href="/hero/desk/r-fore-pencil.webp" x="136" y="711" width="681" height="211" /></g>
+        {pin(118, 585)}
+        {pin(200, 815)}
+      </svg>
+    </button>
+  );
+}
+
+function ScrewPart() {
+  const [turns, setTurns] = useState(0);
+  return (
+    <button type="button" aria-label="Turn the screw" className="part-screw" style={{ transform: `rotate(${turns * 90}deg)` }} onClick={() => setTurns(turns + 1)}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/hero/desk/pin.webp" alt="" width={100} height={100} />
     </button>
   );
 }
@@ -37,11 +38,10 @@ function HandlePart() {
 
 const PARTS: { name: string; does: string; used: string; part: React.ReactNode }[] = [
   { name: "Handle", does: "A flap left ajar, so you’ll lift it.", used: "Hero, Home Depot", part: <HandlePart /> },
-  { name: "Iris", does: "Opens wide enough for the spout. Click it.", used: "Hero, under the hood", part: <IrisPart /> },
-  { name: "Blocks", does: "A word you can knock over. Click it.", used: "Hero", part: <span className="text-h1"><Blocks /></span> },
-  { name: "Typefaces", does: "A word that can’t decide.", used: "Hero", part: <span className="text-h1 text-text-primary"><Typefaces /></span> },
+  { name: "Arm", does: "My photo, jointed like a paper puppet. Click it.", used: "Hero", part: <ArmPart /> },
+  { name: "Screw", does: "Holds each joint together. Give it a turn.", used: "Hero", part: <ScrewPart /> },
   {
-    name: "Paper", does: "Real sketches, on sheets you can throw.", used: "Hero",
+    name: "Paper", does: "Real sketches. I draw one, then shove it aside.", used: "Hero",
     part: (
       // eslint-disable-next-line @next/next/no-img-element
       <span className="raised block rotate-[-4deg] p-10"><img src="/hero/desk/strap.webp" alt="" width={120} /></span>
@@ -62,6 +62,11 @@ const PARTS: { name: string; does: string; used: string; part: React.ReactNode }
         {DRINKS.filter((d) => d.id !== "espresso").map(({ id }) => <span key={id} data-drink={id} className="part-cup"><span className="desk-vessel" /></span>)}
       </span>
     ),
+  },
+  {
+    name: "Engine", does: "Its gears turn with my arms. This one’s a picture; the live one’s under the hood.", used: "Hero, under the hood",
+    // eslint-disable-next-line @next/next/no-img-element
+    part: <img src="/hood/bay.webp" alt="" className="max-h-160 w-auto rounded-sm" />,
   },
   { name: "Window", does: "A hole cut in the page.", used: "Everywhere", part: <Window className="h-[90px] w-[150px]" /> },
   { name: "Raised", does: "A sheet lying on top.", used: "Everywhere", part: <span className="raised block h-[90px] w-[150px]" /> },

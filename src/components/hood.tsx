@@ -7,7 +7,7 @@ import { DRINKS, engine, PEN_CHOSEN, PENS, PICKS } from "@/lib/engine";
 import type { BayPick, BayPose, createBay } from "@/lib/engine-bay";
 import { clamp, ease } from "@/lib/motion";
 import { HoodHandle } from "./hood-handle";
-import { IRIS } from "./spout";
+import { Lightbox } from "./lightbox";
 
 // Where the navigation ends, which is where the white sheet hinges. It's shorter on a
 // phone, so it's measured.
@@ -36,6 +36,17 @@ const GRAY = { open: 92, after: 3.4, speed: 2.4 };
 const PHOTO = 1023; // the café photo's width; my elbow is this far across it
 const ELBOW = 118; // my right shoulder, where the drawing arm is driven from
 
+
+// Whether this browser can draw 3D. Some have it turned off, or can't do it.
+let can3D: boolean | undefined;
+const has3D = () => {
+  if (can3D === undefined) {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    can3D = !!gl;
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  }
+  return can3D;
+};
 
 // Pops, sits ajar for a beat, then rises like it's on gas struts: slow to start, slow
 // to stop.
@@ -83,6 +94,7 @@ const INTRO = {
 // a drink, a pen and a drawing, shut the hood, and that's what I do.
 export function Hood() {
   const [open, setOpen] = useState(false);
+  const [picture, setPicture] = useState(false); // no 3D: a picture of the machinery instead
   const [chosen, setChosen] = useState({ pick: "surprise", pen: "pencil", drink: "espresso" });
   // The first latch I tried, kept to show it: /?latch=pull
   const latch = useSyncExternalStore(
@@ -130,6 +142,7 @@ export function Hood() {
   // never freezes. It's kept between openings, and only rebuilt if the page has
   // changed size.
   const prepare = () => {
+    if (!has3D()) return Promise.resolve();
     const hero = document.querySelector<HTMLElement>(".hero");
     const box = hero?.querySelector<HTMLElement>(".hero-design");
     const photo = hero?.querySelector<HTMLElement>(".hero-cafe");
@@ -142,7 +155,6 @@ export function Hood() {
       width: document.documentElement.clientWidth, height: innerHeight, nav: navEnd(), lap, foot: b.bottom + land(), lens: LENS, camera: CAMERA,
       box: { left: b.left - lap, top: b.top - lap, width: b.width + lap * 2, height: b.height + lap * 2, radius: 20 + lap },
       elbow: p.left - b.left + lap + (ELBOW / PHOTO) * p.width,
-      iris: p.left - b.left + lap + (IRIS.x / PHOTO) * p.width,
       photo: { left: p.left - b.left + lap, top: p.top - b.top + lap, scale: p.width / PHOTO },
     };
     const key = JSON.stringify(layout, (_, v) => (typeof v === "number" ? Math.round(v) : v));
@@ -220,7 +232,7 @@ export function Hood() {
     const ask = new URLSearchParams(location.search).get("intro");
     if (ask === "off" || (navigator.webdriver && ask !== "on")) return;
     const handle = document.querySelector<HTMLElement>(".hood-pull");
-    if (!handle || !handle.offsetParent) return;
+    if (!handle || !handle.offsetParent || !has3D()) return;
     const timers: number[] = [];
     flutter.current = () => {
       const flap = paddle.current;
@@ -422,7 +434,11 @@ export function Hood() {
     const step = (t: number) => {
       const dt = (t - then) / 1000;
       then = t;
-      if (failed) return setOpen(false); // no 3D here: just shut it again
+      // The machinery couldn't be built: shut it again, and show the picture if you asked to look
+      if (failed) {
+        if (!intro.current) setPicture(true);
+        return setOpen(false);
+      }
       const hold = (intro.current ? INTRO.white : WHITE).after - 0.05;
       // Built, and either its graphics are ready or it's had a moment to get there
       const ready = !!bay.current && (!building.current || waited > 1.5);
@@ -488,6 +504,7 @@ export function Hood() {
 
   const pop = () => {
     if (open) return;
+    if (!has3D()) return setPicture(true);
     if (scrollY > 4) {
       scrollTo({ top: 0, behavior: "smooth" });
       setTimeout(() => setOpen(true), 600);
@@ -554,6 +571,15 @@ export function Hood() {
 
       <div aria-hidden="true" className="hood-break" />
       <HoodHandle open={open} paddle={paddle} kind={latch} className="hood-pull" {...pull} />
+      {picture && (
+        <Lightbox
+          src="/hood/bay.webp"
+          phoneSrc="/hood/bay-phone.webp"
+          alt="Under the hood: motors and gears that move my arms, a panel of pens, drawings and drinks, and three jars feeding a pump"
+          note="Under the hood is a working 3D engine. Your browser has 3D turned off, so here’s a picture of it."
+          onClose={() => setPicture(false)}
+        />
+      )}
     </>
   );
 }

@@ -4,7 +4,6 @@ import { useEffect, useImperativeHandle, useRef } from "react";
 import { drawnSoFar, fromPath, inkLength, toPath, type Point } from "@/lib/ink";
 import { DESK_DRAWN, engine } from "@/lib/engine";
 import { clamp, ease, mix } from "@/lib/motion";
-import { TALL } from "./spout";
 import { steamer } from "@/lib/steam";
 import { readToken } from "@/lib/tokens";
 
@@ -45,6 +44,7 @@ interface Art {
 
 // Everything on the photo is in the photo's own pixels.
 const PHOTO = { w: 1023, h: 1100 };
+const TALL = 0.69; // the café photo looks down at about 46 degrees, so anything standing up shrinks by this
 const ELBOW = { x: 200, y: 815 };
 const GRIP = { x: 700, y: 800 };
 const CUP = { x: 944, y: 903 };
