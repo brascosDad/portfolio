@@ -4,13 +4,15 @@
     "Colors come from --color-* tokens. No hex values in components.",
     "Five type styles: text-h1, text-h2, text-body, text-small, text-eyebrow.",
     "Two weights: regular and bold.",
+    "Spacing and corners come from the --spacing-* and --radius-* scales.",
+    "One button: ButtonLink, primary or secondary.",
     "Every gray surface is a Window (the cutout class). Its shadow is --shadow-cutout.",
-    "Orange is for the waves, the main action and small accents."
+    "Orange is for the main action and small accents."
   ],
   "components": [
     "Window",
-    "Waves",
-    "WaveField"
+    "ButtonLink",
+    "HoodHandle"
   ],
   "tokens": {
     "--color-text-primary": "#222222",

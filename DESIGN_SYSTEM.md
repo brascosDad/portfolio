@@ -81,18 +81,6 @@ The logo, tiled in a slightly darker gray on every cutout (`public/logo-tile.svg
 | `--pattern-size`     | 600px   | Size of one logo |
 | `--pattern-strength` | 0.015   | Darkness         |
 
-### Waves
-
-Orange rings that run under the paper. Add `waves` to a `<Window>`, wrap the group in `<WaveField>`, and mark where the sound comes from with `data-wave-origin="x,y"` (fractions of that element). Rings move only on scroll. Use `waves="source"` on the window the sound comes from: its rings never fade, and the others fade from there.
-
-| Token             | Default | What it does                       |
-| ----------------- | ------- | ---------------------------------- |
-| `--wave-count`    | 10      | How many (up to 16)                |
-| `--wave-weight`   | 1.4px   | Thickness                          |
-| `--wave-strength` | 0.9     | Overall opacity                    |
-| `--wave-fade`     | 2       | How fast they fade with distance   |
-| `--wave-speed`    | 1.68    | How far they move per scroll       |
-
 ### Hero (`hero.tsx`, words in `src/data/hero.ts`)
 
 | State          | Behavior                                                                          |
@@ -104,14 +92,11 @@ Orange rings that run under the paper. Add `waves` to a `<Window>`, wrap the gro
 | Case study hood | `<CaseHood>` puts the same lid and handle on a case study, over the story behind a decision. Works on phones. |
 | Page | The `page` class sets the width and side margins everywhere. Space inside it comes from one scale: 5, 10, 15, 20, 30, 40, 50, 60, 80, 100, 120, 160, 200. The build fails on anything else. |
 | Spacing | `--hero-below`, `--section-gap` and `--case-gap` set the space between big sections and between case studies. Every section break on the home page (hero, walkthroughs, case studies, beyond the screen) is the same, measured from the last thing you see to the next section title: 200 px, or 160 px on a phone. Case studies sit exactly half that apart, 100 px or 80 px on a phone, so the sections read as groups. |
-| Word toys | “designer” tries on typefaces, “builds” is made of blocks (`--word-toys`). The one exception to the single-typeface rule. |
+| Word toys | “builds” is underlined by hand (`--word-toys: 2`). Not in use: “designer” trying on typefaces and “builds” made of blocks (`1`). |
 | Guitar box off | The default. One window, nothing pinned (`--hero-music`).                 |
-| Always         | Rings drift slowly out of the notebook and the guitar at the same speed (`--wave-drift`). |
 | Scroll         | Music comes up under it at scroll speed with Wheelhouse inside. Then the page scrolls on. |
 | Phone, or a window under 720px tall | No pin.                           |
-| Reduced motion | No pin. Rings still, Wheelhouse out.                                       |
-
-Every line in the hero uses `--wave-count` and `--wave-weight`. Rings that share a center never cross.
+| Reduced motion | No pin. The drawing holds still, and the hood stays shut until it's opened.                                       |
 
 ### Outcomes (`outcomes.tsx`, numbers in each case study's `outcomes`)
 
@@ -134,7 +119,7 @@ On preview deploys and local dev, the Tweak button changes these tokens live. Co
 
 ## Enforcement
 
-`npm run check:design` fails on hex colors, off-scale type, extra weights and hand-written cutouts. It runs before every build, so a violation blocks the deploy. It reads the components, the plain `.ts` files and `globals.css`: a hex color may only appear where a token is named, and a size that's on the scale has to use its token (`w-20`, not `w-[20px]`). Raw numbers are fine for things that aren't spacing or type: how big one drawing is, the hood's machinery, the engraved words on it. `src/components/homedepot/` and `src/components/yonas-media/` are exempt because they recreate other products.
+`npm run check:design` fails on hex colors, off-scale type, extra weights and hand-written cutouts. It runs before every build, so a violation blocks the deploy. It reads the components, the plain `.ts` files and `globals.css`: a hex color may only appear where a token is named, and a size that's on the scale has to use its token (`w-20`, not `w-[20px]`). Raw numbers are fine for things that aren't spacing or type: how big one drawing is, the hood's machinery, the engraved words on it. The recreated product screens are exempt because they belong to other companies: the list is `EXEMPT` in `scripts/check-design-system.mjs`.
 
 Decisions and the before/after baseline are in `docs/design-system/`.
 
@@ -219,7 +204,7 @@ States:
 
 ## Hero parts
 
-The hero's parts are shared components, shown live on `/system` ("The hero, taken apart"): `HoodHandle`, the arm and its screws (the same pieces as `desk.tsx`), `Window`. If the hero changes, change that page too. Where a browser has no 3D, the handle opens a picture of the engine bay with a line saying why (`Lightbox` with `note`; pictures in `public/hood`). Retake them if the bay changes. Use the hood for the hero and one Home Depot moment only. Other case studies get at most one thing to do.
+The hero's parts are shared components, shown live on `/system` ("The hero, taken apart"): `HoodHandle`, the arm and its screws (the same pieces as `desk.tsx`), `Window`. If the hero changes, change that page too. Where a browser has no 3D, the handle opens a picture of the engine bay with a line saying why (`Lightbox` with `note`; pictures in `public/hood`). Retake them if the bay changes. Use the hood for the hero only (Home Depot's is off: `--didnt-ship: concepts`). Other case studies get at most one thing to do.
 
 Home-page case study cards are visual: three or four visuals, then the outcome. Anything to read or play with goes on the case study page.
 
