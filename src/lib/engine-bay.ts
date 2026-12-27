@@ -14,8 +14,7 @@ export interface BayLayout {
   foot: number; // and where it ends
   lap: number; // how far the white laps over the gray, all the way round
   box: { left: number; top: number; width: number; height: number; radius: number }; // the gray sheet, lap included
-  elbow: number; // across the box, in pixels: my drawing arm, then the iris
-  iris: number;
+  elbow: number; // across the box, in pixels: my drawing arm
   photo: { left: number; top: number; scale: number }; // the café photo, inside the box
   lens: number;
   camera: number; // how far the page moves down when you step back to look in

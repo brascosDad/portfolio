@@ -9,6 +9,7 @@ export const walkthroughs: Walkthrough[] = [
     title: "Building a design system AI can follow",
     subtitle: "Tested on a neighborhood festival map",
     duration: "5 min",
+    poster: "/walkthroughs/fall-fest.webp",
     loomId: "28e3253049d94652957f23616053415e",
   },
   {

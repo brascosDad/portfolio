@@ -406,7 +406,6 @@ body:has(.case-title) nav.fixed { background: color-mix(in srgb, var(--color-bg-
 .desk-toy { position: absolute; border-radius: var(--radius-sm); cursor: pointer; }
 .desk-tip { position: absolute; left: 50%; bottom: 100%; white-space: nowrap; translate: -50% 4px; padding: 2px 10px; border-radius: var(--radius-sm); background: var(--color-text-primary); color: var(--color-bg-primary); opacity: 0; transition: opacity 0.15s, translate 0.15s; pointer-events: none; }
 .desk-toy:is(:hover, :focus-visible) span { opacity: 1; translate: -50% -4px; }
-.desk-iris { border-radius: 50%; }
 .desk-toy .desk-note:empty, .desk-toy:is(:hover, :focus-visible) .desk-note:not(.shown) { opacity: 0; }
 .desk-toy .desk-note.shown { opacity: 1; translate: -50% -4px; }
 .desk-toy:focus-visible { outline: 2px solid var(--color-accent); }
@@ -450,28 +449,7 @@ body:has(.case-title) nav.fixed { background: color-mix(in srgb, var(--color-bg-
 :is([data-drink="matcha"], [data-drink="beer"]) .desk-coaster { display: block; }
 .hero-cafe:has(.flying) .desk-coaster { opacity: 0; }
 .desk-coaster { transition: opacity 0.2s; }
-.spout { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.spout path, .spout ellipse, .spout circle:not([class]) { fill: none; stroke-linejoin: round; }
-.iris-housing { fill: var(--color-bg-primary); stroke: rgb(0 0 0 / 0.07); stroke-width: 0.6; }
-.spout .iris-blade-a { fill: url(#iris-blade-a); stroke: none; }
-.spout .iris-blade-b { fill: url(#iris-blade-b); stroke: none; }
-.spout .iris-edges { fill: none; stroke: rgb(0 0 0 / 0.08); stroke-width: 0.5; }
-.iris-lip { fill: none; stroke: rgb(0 0 0 / 0.06); stroke-width: 0.6; }
 /* Chrome: the same line drawn narrower and lighter, with rings like a gooseneck lamp */
-.spout-pipe path { stroke-linecap: butt; }
-.spout-pipe path:nth-child(1) { stroke: var(--color-text-primary); stroke-width: 25; }
-.spout-pipe path:nth-child(2) { stroke: var(--color-device); stroke-width: 22; }
-.spout-pipe path:nth-child(3) { stroke: var(--color-border); stroke-width: 13; translate: -1.5px -1.5px; }
-.spout-pipe path:nth-child(4) { stroke: var(--color-bg-primary); stroke-width: 5; translate: -3px -3px; }
-.spout-pipe path:nth-child(5) { stroke: rgb(0 0 0 / 0.3); stroke-width: 24; stroke-dasharray: 1.2 6; }
-.spout-tip path:nth-child(1) { stroke: var(--color-text-primary); stroke-width: 31; }
-.spout-tip path:nth-child(2) { stroke: var(--color-text-secondary); stroke-width: 27; }
-.spout-tip path:nth-child(3) { stroke: var(--color-border); stroke-width: 8; translate: -4px 0; }
-.spout-stream path { stroke: var(--drink); stroke-width: 8; stroke-linecap: round; }
-.spout-stream path:nth-child(2) { stroke: rgb(255 255 255 / 0.35); stroke-width: 2; translate: -1.5px 0; }
-.spout-stream circle { stroke: rgb(255 255 255 / 0.8); stroke-width: 1.5; }
-:root[style*="--desk-toys: 0"] .spout { display: none; }
-@media (max-width: 767px) { .spout { display: none; } }
 
 /* Playground: the hood. White sheet over gray sheet over engine, like the page. The
    engine is src/lib/engine-bay.ts. */
@@ -561,6 +539,13 @@ body:has(.case-title) nav.fixed { background: color-mix(in srgb, var(--color-bg-
 .hood-shut { position: absolute; left: 50%; bottom: var(--shut-bottom, 24px); translate: -50% 0; white-space: nowrap; /* centered at the bottom, where your eye ends up */ padding: 12px 24px; border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-bg-primary); cursor: pointer; }
 .shut-inside .hood-shut { bottom: auto; top: var(--shut-top, auto); translate: -50% -50%; } /* between the panel and the drinks */
 
+/* My arm on /system: the forearm turns on the elbow's screw, the way it lifts a cup */
+.part-arm { display: block; width: 100%; max-width: 260px; cursor: pointer; }
+.part-arm svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(-2px 5px 5px rgb(0 0 0 / 0.25)); }
+.part-forearm { transform-origin: 200px 815px; transition: transform 0.7s cubic-bezier(0.45, 0, 0.15, 1); }
+.part-arm[aria-pressed="true"] .part-forearm { transform: rotate(-40deg); }
+.part-screw { cursor: pointer; transition: transform 0.6s cubic-bezier(0.45, 0, 0.15, 1); }
+@media (prefers-reduced-motion: reduce) { .part-forearm, .part-screw { transition: none; } }
 .part-cup { position: relative; display: block; width: 62px; height: 52px; margin: 70px 30px 0; }
 
 /* The hood, for case studies. Lid and bay share one grid cell, so they're always the

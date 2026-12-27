@@ -28,11 +28,11 @@ export const caseStudies: CaseStudy[] = [
       "Job application confidence was well below expectations.",
     ],
     outcomePoints: [
-      "Onboarding time on task reduced by 65%",
+      "Time on task reduced by 65%",
       "Application confidence improved from 1 to 4 (out of 5)",
     ],
     resultPoints: [
-      "65% less time on onboarding",
+      "65% less time on task",
       "Application confidence: 1 to 4 out of 5",
       "All three ideas on the FY26 roadmap",
     ],
@@ -214,7 +214,7 @@ export const caseStudies: CaseStudy[] = [
       { trend: "fewer", from: 5, to: 1, label: "step to find miles", note: "Down from 5" },
     ],
     title: "AKQA — Unifying the Airline Agent Workflow",
-    subtitle: "A streamlined experience for managing creative projects at scale.",
+    subtitle: "Delta’s call center tools in one workspace, so agents see the right thing at the right moment.",
     meta: {
       company: "AKQA",
       role: "Lead Product Designer",
@@ -280,7 +280,7 @@ export const caseStudies: CaseStudy[] = [
       { trend: "down", from: 0, to: 45, unit: "percent", label: "backlog reduction" },
     ],
     title: "Cardlytics \u2014 Streamlining Validation for Data Scientists",
-    subtitle: "Transforming raw transaction data into actionable marketing insights.",
+    subtitle: "One place for data scientists to search, review and approve matches, each with a confidence score.",
     meta: {
       company: "Cardlytics",
       role: "Sr UX Designer / Researcher",
