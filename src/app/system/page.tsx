@@ -68,7 +68,7 @@ export default function SystemPage() {
         <CutoutPlayground />
       </Section>
 
-      <Section heading="The hero, taken apart" intro="It looks one of a kind, but it’s built from nine parts. These are the real ones, so go ahead and play with them.">
+      <Section heading="The hero, taken apart" intro="It looks one of a kind, but it’s built from nine parts. Play with the ones that move: they’re the real parts, not demos.">
         <Parts />
       </Section>
 

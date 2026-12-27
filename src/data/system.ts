@@ -10,10 +10,10 @@ export const baseline = {
 export const today = { violations: 0, fontSizes: 5, fontWeights: 2 };
 
 export const typeStyles = [
-  { name: "Heading 1", className: "text-h1", sample: "Hi, I’m Ernest." },
-  { name: "Heading 2", className: "text-h2", sample: "Wheelhouse" },
-  { name: "Body", className: "text-body", sample: "I love making complex tools feel easy." },
-  { name: "Small", className: "text-small", sample: "Built with AI" },
+  { name: "Heading 1", className: "text-h1", sample: "I’m a designer who builds with AI." },
+  { name: "Heading 2", className: "text-h2", sample: "The Result" },
+  { name: "Body", className: "text-body", sample: "My favorite part is discovery." },
+  { name: "Small", className: "text-small", sample: "Atlanta-based" },
   { name: "Eyebrow", className: "text-eyebrow uppercase", sample: "Case studies" },
 ];
 
@@ -21,6 +21,8 @@ export const rules = [
   "Colors come from tokens. No one-off color codes.",
   "Text uses one of the five styles.",
   "Text is regular or bold. Nothing in between.",
+  "Spacing and corners come from one short scale.",
+  "There’s one button. Nobody writes another by hand.",
   "Every gray area is a cutout, and its shadow comes from the token.",
 ];
 
@@ -39,6 +41,6 @@ export const decisions = [
   },
   {
     title: "Motion belongs to the reader",
-    why: "The hero drifts slowly and otherwise moves only when you scroll. If your device asks for less motion, the hero stops pinning and shows everything at once.",
+    why: "The hero draws on its own, and the hood opens once to show what’s inside. If your device asks for less motion, the drawing holds still and the hood stays shut until you open it.",
   },
 ];
