@@ -1,10 +1,12 @@
 """Renders public/hero/desk/pin.webp: a Phillips pan-head screw on a washer, lit like
-machined steel, with a tight contact shadow and a soft one.
+machined steel, with a tight contact shadow and a soft one. Also the same screw in two
+layers for /system, where it turns: screw-base.webp (washer, blank head, shadows), which
+stays put, and screw-cross.webp (just the recess), which goes on top.
 Run from the repo root: python3 scripts/puppet/pin.py"""
 import numpy as np, cv2
 
 
-def sprite(R0=42.0, S=3, out_pad=0.55):
+def sprite(R0=42.0, S=3, out_pad=0.55, layer="all"):
     wr = R0 * 1.42                       # washer radius
     size = int(np.ceil(wr * 2 * (1 + out_pad * 0.5)))
     N = size * S
@@ -37,6 +39,8 @@ def sprite(R0=42.0, S=3, out_pad=0.55):
         return np.where(inside, depth * wall, 0)
     cone = np.clip(1 - r / (0.30 * R0), 0, 1) * 0.50 * R0
     recess = np.maximum(np.maximum(wing(u, v), wing(v, u)), cone)
+    if layer == "base":
+        recess = np.zeros_like(recess)
     head = r < R0
     h = np.where(head, hh - recess, hw)
 
@@ -70,8 +74,13 @@ def sprite(R0=42.0, S=3, out_pad=0.55):
     col = np.clip(col, 0, 1)
     rgb = np.dstack([col * 0.99, col, col * 1.02])
     a = np.clip((wr - r) * S / 1.5 + 0.5, 0, 1)
+    if layer == "cross":                                       # the recess and its lit rim, nothing else
+        a = cv2.dilate((recess > 0).astype(np.float32), np.ones((3, 3), np.uint8))
     img = np.dstack([np.clip(rgb, 0, 1), a])
     img = cv2.resize(img.astype(np.float32), (size, size), interpolation=cv2.INTER_AREA)
+
+    if layer == "cross":
+        return (np.clip(img, 0, 1) * 255).astype(np.uint8)
 
     # --- shadows on the wood under it: tight contact plus a soft spread ---
     sh = np.zeros((size, size), np.float32)
@@ -89,4 +98,5 @@ def sprite(R0=42.0, S=3, out_pad=0.55):
 
 if __name__ == "__main__":
     from PIL import Image
-    Image.fromarray(sprite()).save("public/hero/desk/pin.webp", lossless=True)
+    for name, layer in (("pin", "all"), ("screw-base", "base"), ("screw-cross", "cross")):
+        Image.fromarray(sprite(layer=layer)).save(f"public/hero/desk/{name}.webp", lossless=True)
