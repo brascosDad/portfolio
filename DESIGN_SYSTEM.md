@@ -204,7 +204,7 @@ States:
 
 ## Hero parts
 
-The hero's parts are shared components, shown live on `/system` ("The hero, taken apart"): `HoodHandle`, the arm and its screws (the same pieces as `desk.tsx`), `Window`. If the hero changes, change that page too. Where a browser has no 3D, the handle opens a picture of the engine bay with a line saying why (`Lightbox` with `note`; pictures in `public/hood`). Retake them if the bay changes. Use the hood for the hero only (Home Depot's is off: `--didnt-ship: concepts`). Other case studies get at most one thing to do.
+The hero's parts are shared components, shown live on `/system` ("The hero, taken apart"): `HoodHandle`, the arm and its screws (the same pieces as `desk.tsx`), `Window`. If the hero changes, change that page too. The screw there is two pictures, `screw-base.webp` and `screw-cross.webp`, so only its cross turns; `scripts/puppet/pin.py` renders them along with the hero's `pin.webp`. Ways in to `/system`: the owner's manual under the hood (on phones, the booklet button beside "Shut the hood and watch") and the link at the end of the home page. Where a browser has no 3D, the handle opens a picture of the engine bay with a line saying why (`Lightbox` with `note`; pictures in `public/hood`). Retake them if the bay changes. Use the hood for the hero only (Home Depot's is off: `--didnt-ship: concepts`). Other case studies get at most one thing to do.
 
 Home-page case study cards are visual: three or four visuals, then the outcome. Anything to read or play with goes on the case study page.
 

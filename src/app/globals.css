@@ -486,7 +486,7 @@ body:has(.case-title) nav.fixed { background: color-mix(in srgb, var(--color-bg-
    which passes in front of them, has covered it */
 .hood-stage.shutting.shutting :is(.hood-label, .hood-title) { opacity: 1; }
 .hood-stage.over.shutting.shutting :is(.hood-label, .hood-title) { opacity: 0; transition: none; } /* shut: this layer comes to the front to cast the white sheet's shadow */
-.hood-stage.shutting.shutting .hood-shut { opacity: 0; transition-duration: 0.15s; }
+.hood-stage.shutting.shutting :is(.hood-shut, .hood-booklet) { opacity: 0; transition-duration: 0.15s; }
 .hood-white { z-index: 4; background: var(--color-bg-primary); pointer-events: none; }
 /* A panel gap, so you can see the gray opens too */
 /* Its edge carries on under the white sheet, so nothing is clipped at the opening. The
@@ -495,9 +495,9 @@ body:has(.case-title) nav.fixed { background: color-mix(in srgb, var(--color-bg-
 .hood .hero-design::after { box-shadow: none; inset: calc(var(--hood-lap, 6px) * -1); border-radius: calc(var(--radius-md) + var(--hood-lap, 6px)); }
 .hood-white::after { content: ""; position: absolute; inset: 0; }
 .hood .hood-white::after, .hood .hero-design::after { background: rgb(0 0 0); opacity: var(--shade, 0); will-change: opacity; }
-.hood-label, .hood-shut, .hood-title { opacity: 0; transition: opacity 0.4s; }
+.hood-label, .hood-shut, .hood-booklet, .hood-title { opacity: 0; transition: opacity 0.4s; }
 .hood-stage:not(.open) .hood-manual { visibility: hidden; }
-.hood-stage.open :is(.hood-label, .hood-shut, .hood-title) { opacity: 1; }
+.hood-stage.open :is(.hood-label, .hood-shut, .hood-booklet, .hood-title) { opacity: 1; }
 /* What each part of the panel changes, stamped along its top edge */
 .hood-title { position: absolute; left: 0; top: 0; translate: -50% -50%; pointer-events: none; white-space: nowrap; font-size: 11px; line-height: 1; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(0 0 0 / 0.45); text-shadow: 0 1px 0 rgb(255 255 255 / 0.55), 0 -1px 0 rgb(0 0 0 / 0.2); }
 /* Stamped into the metal next to the thing you turn or press, like a real panel. */
@@ -514,16 +514,28 @@ body:has(.case-title) nav.fixed { background: color-mix(in srgb, var(--color-bg-
 .hood-manual span { position: absolute; translate: -50% -50%; display: block; width: var(--hood-manual-w, 130px); height: var(--hood-manual-h, 180px); overflow: hidden; color: transparent; border-radius: 6px; }
 .hood-manual:focus-visible { opacity: 1; }
 .hood-manual:focus-visible span { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-.hood-shut { position: absolute; left: 50%; bottom: var(--shut-bottom, 24px); translate: -50% 0; white-space: nowrap; /* centered at the bottom, where your eye ends up */ padding: 12px 24px; border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-bg-primary); cursor: pointer; }
-.shut-inside .hood-shut { bottom: auto; top: var(--shut-top, auto); translate: -50% -50%; } /* between the panel and the drinks */
+.hood-exits { position: absolute; left: 50%; bottom: var(--shut-bottom, 24px); translate: -50% 0; display: flex; gap: 10px; white-space: nowrap; } /* centered at the bottom, where your eye ends up */
+.hood-shut { padding: 12px 24px; border-radius: var(--radius-sm); background: var(--color-accent); color: var(--color-bg-primary); cursor: pointer; }
+.shut-inside .hood-exits { bottom: auto; top: var(--shut-top, auto); translate: -50% -50%; } /* between the panel and the drinks */
+/* On a phone the owner's manual lies below the screen, and scrolling to it shuts the hood.
+   So there it's also a button: a little booklet with the same orange spine. */
+.hood-booklet { display: none; }
+@media (max-width: 767px) {
+  .hood-manual { display: none; }
+  .hood-shut { padding-inline: 15px; }
+  .hood-booklet { display: block; padding: 12px 15px 12px 20px; border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--color-accent) 8px, var(--color-bg-primary) 8px); color: var(--color-text-primary); }
+}
+@media (max-width: 349px) { .hood-exits { flex-direction: column; align-items: center; } }
 
 /* My arm on /system: the forearm turns on the elbow's screw, the way it lifts a cup */
 .part-arm { display: block; width: 100%; max-width: 260px; cursor: pointer; }
 .part-arm svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(-2px 5px 5px rgb(0 0 0 / 0.25)); }
 .part-forearm { transform-origin: 200px 815px; transition: transform 0.7s cubic-bezier(0.45, 0, 0.15, 1); }
 .part-arm[aria-pressed="true"] .part-forearm { transform: rotate(-40deg); }
-.part-screw { cursor: pointer; transition: transform 0.6s cubic-bezier(0.45, 0, 0.15, 1); }
-@media (prefers-reduced-motion: reduce) { .part-forearm, .part-screw { transition: none; } }
+.part-screw { position: relative; cursor: pointer; border-radius: 50%; }
+.part-screw-cross { position: absolute; inset: 0; isolation: isolate; transition: transform 0.6s cubic-bezier(0.45, 0, 0.15, 1); }
+.part-screw-cross img { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: plus-lighter; transition: opacity 0.6s linear; } /* two half-faded crosses add up to one solid one */
+@media (prefers-reduced-motion: reduce) { .part-forearm, .part-screw-cross, .part-screw-cross img { transition: none; } }
 .part-cup { position: relative; display: block; width: 62px; height: 52px; margin: 70px 16px 0 26px; }
 .part-paper { display: block; padding: 10px 40px; border-radius: 2px; background: var(--color-bg-primary); box-shadow: var(--shadow-raised); rotate: -2deg; } /* a notebook page, like .desk-sheet */
 

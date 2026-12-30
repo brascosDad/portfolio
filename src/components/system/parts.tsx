@@ -21,12 +21,22 @@ function ArmPart() {
   );
 }
 
+// Only the cross turns; the head, its highlight and its shadow stay put. The cross is lit
+// too, so it's there four times, each drawn for one resting angle. As it turns, the light
+// fades from one to the next, so its walls always catch the light from the same side.
+const QUARTERS = [0, 1, 2, 3];
 function ScrewPart() {
   const [turns, setTurns] = useState(0);
   return (
-    <button type="button" aria-label="Turn the screw" className="part-screw" style={{ transform: `rotate(${turns * 90}deg)` }} onClick={() => setTurns(turns + 1)}>
+    <button type="button" aria-label="Turn the screw" className="part-screw" onClick={() => setTurns(turns + 1)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/hero/desk/pin.webp" alt="" width={100} height={100} />
+      <img src="/hero/desk/screw-base.webp" alt="" width={100} height={100} />
+      <span className="part-screw-cross" style={{ transform: `rotate(${turns * 90}deg)` }}>
+        {QUARTERS.map((q) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={q} src="/hero/desk/screw-cross.webp" alt="" style={{ transform: `rotate(${q * -90}deg)`, opacity: turns % 4 === q ? 1 : 0 }} />
+        ))}
+      </span>
     </button>
   );
 }

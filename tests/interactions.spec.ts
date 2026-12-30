@@ -36,8 +36,9 @@ test.describe("home page", () => {
     expect(sheets.lap).toBeGreaterThanOrEqual(4);
     expect(sheets.hinge).toBe(-sheets.lap);
     expect(sheets.apart).toBeGreaterThanOrEqual(12);
-    // The way out is always in the middle, and at the bottom of the window except on a phone
-    const out = await page.locator(".hood-shut").evaluate((el) => {
+    // The way out is always in the middle (on a phone, side by side with the owner's manual),
+    // and at the bottom of the window except on a phone
+    const out = await page.locator(".hood-exits").evaluate((el) => {
       const r = el.getBoundingClientRect();
       return { off: Math.abs(r.x + r.width / 2 - document.documentElement.clientWidth / 2), below: innerHeight - r.bottom };
     });
@@ -432,4 +433,39 @@ test("without 3D, the handle shows a picture of the machinery and says why", asy
   await page.keyboard.press("Escape");
   await expect(viewer).toHaveCount(0);
   await expect(handle).toBeFocused();
+});
+
+test("turning the screw turns only its cross", async ({ page }) => {
+  await page.goto("/system", { waitUntil: "networkidle" });
+  const screw = page.getByRole("button", { name: "Turn the screw" });
+  const cross = screw.locator(".part-screw-cross");
+  await screw.click();
+  await expect(cross).toHaveCSS("transform", "matrix(0, 1, -1, 0, 0, 0)"); // a quarter turn
+  await expect(screw).toHaveCSS("transform", "none");
+  await expect(screw.locator("> img")).toHaveCSS("transform", "none");
+});
+
+test("on a phone the open hood shows a way to the owner's manual", async ({ page }, info) => {
+  test.skip(info.project.name !== "phone", "phone layout");
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 390, height: 664 }); // an iPhone with its browser bars
+  await page.goto("/?intro=off", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Open the hood", exact: true }).click();
+  const manual = page.getByRole("link", { name: "Owner’s manual", exact: true });
+  await expect(manual).toHaveCSS("opacity", "1", { timeout: 40_000 });
+  await expect(manual).toBeInViewport({ ratio: 1 });
+  // Nothing lies over it, so a thumb lands on it
+  await expect.poll(() => manual.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === el;
+  }), { timeout: 20_000 }).toBe(true);
+  const at = (await manual.boundingBox())!;
+  await page.touchscreen.tap(at.x + at.width / 2, at.y + at.height / 2);
+  await expect(page).toHaveURL(/system$/, { timeout: 40_000 });
+});
+
+test("the home page ends with a link to how it's built", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.getByRole("link", { name: "How this site is built" }).click();
+  await expect(page).toHaveURL(/system$/);
 });

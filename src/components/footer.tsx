@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { siteData } from "@/data/site";
 import { trackCtaClick } from "@/lib/analytics";
 import { ButtonLink } from "./button-link";
@@ -44,8 +45,9 @@ export function Footer() {
           <ArrowUpRight />
         </ButtonLink>
       </div>
-      <div className="footer-end mt-160 text-small text-text-muted">
+      <div className="footer-end mt-160 flex items-center justify-between gap-20 text-small text-text-muted">
         <p>&copy; {new Date().getFullYear()} {siteData.name}</p>
+        <Link href="/system" className="-my-15 py-15 underline decoration-accent underline-offset-4">How this site is built</Link>
       </div>
     </footer>
   );

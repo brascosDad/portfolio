@@ -565,7 +565,10 @@ export function Hood() {
         {group("pen", "What should I draw with?", PENS)}
         {group("pick", "What should I draw?", PICKS)}
         <Link href="/system" data-at="manual" className="hood-manual"><span>Owner’s manual: how this page is made</span></Link>
-        <button type="button" className="hood-shut text-small" onClick={(e) => { byKeys.current = e.detail === 0; setOpen(false); }}>Shut the hood and watch</button>
+        <div className="hood-exits">
+          <button type="button" className="hood-shut text-small" onClick={(e) => { byKeys.current = e.detail === 0; setOpen(false); }}>Shut the hood and watch</button>
+          <Link href="/system" className="hood-booklet text-small">Owner’s manual</Link>
+        </div>
       </div>
       <div ref={white} aria-hidden="true" className="hood-white" />
 
