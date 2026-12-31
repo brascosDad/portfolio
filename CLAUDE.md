@@ -79,7 +79,7 @@ src/
 │   ├── hardware-card.tsx            # Individual hardware card
 │   ├── footer.tsx                   # Footer with contact CTA
 │   ├── button-link.tsx              # The button (primary, secondary)
-│   ├── caption.tsx                  # Shared caption on a light orange tint, no stroke (bold label + body)
+│   ├── caption.tsx                  # Shared caption on light gray, no stroke (bold label + body)
 │   ├── auto-carousel.tsx            # Auto-advancing carousel with per-slide caption + selection badge
 │   ├── lightbox.tsx                 # Modal full-size image viewer
 │   ├── placeholder-image.tsx
