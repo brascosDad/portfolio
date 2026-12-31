@@ -31,6 +31,7 @@
 | ---------------------- | --------- | -------------------- | ---------------------------------- |
 | `--color-bg-primary`     | `#FFFFFF` | `bg-bg-primary`      | Page background, card surfaces     |
 | `--color-bg-secondary`   | `#EFEFEF` | `bg-bg-secondary`    | Alternate section backgrounds      |
+| `--color-caption`        | `#FFF2EC` | `bg-caption`         | Behind the shared `Caption`: plain fill, 10px corners, never a side stroke. Text is 14.5:1 on it |
 
 ### Border
 
