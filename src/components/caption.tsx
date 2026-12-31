@@ -11,7 +11,7 @@ export function Caption({ label, children, className }: CaptionProps) {
   return (
     <div
       className={clsx(
-        "border-l-2 border-accent py-10 px-15 rounded-r-sm bg-accent/[0.06]",
+        "py-10 px-15 rounded-sm bg-bg-secondary",
         className,
       )}
     >

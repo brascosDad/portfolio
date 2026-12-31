@@ -903,6 +903,13 @@ export function createBay(canvas: HTMLCanvasElement, l: BayLayout, onPick: (p: B
     c.fillStyle = accent;
     c.fillRect(0, 0, 44, 500);
     c.fillStyle = "#222";
+    if (narrow) {
+      // Pocket size on a phone, so the cover is only its name, as big as it goes
+      c.font = `700 156px ${typeface}`;
+      c.fillText("Owner’s", 84, 215);
+      c.fillText("manual", 84, 385);
+      return;
+    }
     c.font = `700 78px ${typeface}`;
     c.fillText("Owner’s manual", 90, 170);
     c.font = `400 36px ${typeface}`;
@@ -923,17 +930,19 @@ export function createBay(canvas: HTMLCanvasElement, l: BayLayout, onPick: (p: B
     c.fillStyle = "#555";
     ["1  The hood and its latch", "2  The arm: shafts, belt, gears", "3  Pens and the ink line", "4  Drinks and the pump", "5  The design system"].forEach((t, i) => c.fillText(t, 70, 170 + i * 56));
   });
-  // As big as the strip right of the drink cables allows; on a narrow bay it goes in the
-  // bottom corner.
+  // As big as the strip right of the drink cables allows. A phone's window ends before its
+  // bay does, and scrolling shuts the hood, so there it's pocket size, lying on the
+  // panel's empty bottom right corner, beside the drink lever.
   const BOOK_W = 210 * unit;
   const BOOK_H = 146 * unit;
   const stripLeft = roomRight ? pumpRun + 16 * unit + 26 * unit : 0;
   const stripW = bw - 40 * unit - stripLeft;
   const inStrip = roomRight && stripW > BOOK_W * 0.7;
-  const bookScale = inStrip ? Math.min(1.35, stripW / (BOOK_W * 1.06)) : 0.75;
-  const [bookX, bookY] = inStrip ? at(stripLeft + stripW / 2, mixTo(panelEdge, bh, 0.5)) : at(100 * unit + (BOOK_W * 0.75) / 2, bh - 90 * unit);
+  const pocketW = 88 * lp;
+  const bookScale = narrow ? pocketW / BOOK_W : inStrip ? Math.min(1.35, stripW / (BOOK_W * 1.06)) : 0.75;
+  const [bookX, bookY] = narrow ? [pcx + panelW / 2 - 12 - pocketW / 2, pcy - PANEL_H / 2 + 13 + (BOOK_H * bookScale) / 2] : inStrip ? at(stripLeft + stripW / 2, mixTo(panelEdge, bh, 0.5)) : at(100 * unit + (BOOK_W * 0.75) / 2, bh - 90 * unit);
   const book = new THREE.Group();
-  book.position.set(bookX, bookY, F + 4);
+  book.position.set(bookX, bookY, narrow ? panelTop + 1 : F + 4);
   book.scale.set(bookScale, bookScale, 1);
   book.rotation.z = rad(2);
   bay.add(book);
@@ -948,7 +957,7 @@ export function createBay(canvas: HTMLCanvasElement, l: BayLayout, onPick: (p: B
   document.documentElement.style.setProperty("--hood-manual-w", `${Math.round(BOOK_W * bookScale)}px`);
   document.documentElement.style.setProperty("--hood-manual-h", `${Math.round(BOOK_H * bookScale)}px`);
   [pages, cover].forEach((o) => clickable(o, { kind: "manual", id: "" }));
-  anchor("manual", bookX, bookY, F + 22);
+  anchor("manual", bookX, bookY, book.position.z + 18);
 
 
   // The two sheets. Until each one's past edge-on you see the real page, so these only

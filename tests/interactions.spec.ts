@@ -433,3 +433,19 @@ test("without 3D, the handle shows a picture of the machinery and says why", asy
   await expect(viewer).toHaveCount(0);
   await expect(handle).toBeFocused();
 });
+
+// A phone's window ends before its bay does, and scrolling shuts the hood: the manual has
+// to be on screen as soon as the hood is up, and clear of the button beside it
+test("the owner's manual can be reached on a phone", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "phones only");
+  for (const [width, height] of [[320, 568], [393, 660], [430, 740]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/?intro=off");
+    await page.getByRole("button", { name: "Open the hood", exact: true }).click();
+    const manual = page.locator(".hood-manual span");
+    await expect(page.locator(".hood-stage.open")).toBeVisible({ timeout: 30_000 });
+    await expect.poll(async () => { const b = await manual.boundingBox(); return !!b && b.y > 0 && b.y + b.height < height && b.x + b.width < width && b.width >= 44 && b.height >= 44; }, { message: `${width}x${height}`, timeout: 15_000 }).toBe(true);
+  }
+  await page.locator(".hood-manual span").tap();
+  await expect(page).toHaveURL(/\/system$/, { timeout: 15_000 });
+});
